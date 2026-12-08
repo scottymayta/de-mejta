@@ -1,0 +1,250 @@
+{
+ "currency": "usd",
+ "products": {
+  "el-silencio-de-la-pampa:original": {
+   "name": "El Silencio de la Pampa (original painting)",
+   "description": "Oil on canvas, 40 × 30 in",
+   "amount": 850000,
+   "max": 1,
+   "image": "art/el-silencio-de-la-pampa.jpg"
+  },
+  "el-silencio-de-la-pampa:print": {
+   "name": "El Silencio de la Pampa (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 59500,
+   "max": 10,
+   "image": "art/el-silencio-de-la-pampa.jpg"
+  },
+  "la-dama-del-campo:original": {
+   "name": "La Dama del Campo (original painting)",
+   "description": "Oil on canvas, 24 × 18 in",
+   "amount": 300000,
+   "max": 1,
+   "image": "art/la-dama-del-campo.jpg"
+  },
+  "la-dama-del-campo:print": {
+   "name": "La Dama del Campo (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 32500,
+   "max": 10,
+   "image": "art/la-dama-del-campo.jpg"
+  },
+  "la-ronda-de-mate:original": {
+   "name": "La Ronda de Mate (original painting)",
+   "description": "Oil on canvas, 24 × 18 in",
+   "amount": 300000,
+   "max": 1,
+   "image": "art/la-ronda-de-mate.jpg"
+  },
+  "la-ronda-de-mate:print": {
+   "name": "La Ronda de Mate (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 32500,
+   "max": 10,
+   "image": "art/la-ronda-de-mate.jpg"
+  },
+  "juego-de-pato:original": {
+   "name": "Juego de Pato (original painting)",
+   "description": "Oil on canvas, 24 × 18 in",
+   "amount": 300000,
+   "max": 1,
+   "image": "art/juego-de-pato.jpg"
+  },
+  "juego-de-pato:print": {
+   "name": "Juego de Pato (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 32500,
+   "max": 10,
+   "image": "art/juego-de-pato.jpg"
+  },
+  "antes-de-la-travesia:original": {
+   "name": "Antes de la Travesía (original painting)",
+   "description": "Oil on canvas, 24 × 18 in",
+   "amount": 300000,
+   "max": 1,
+   "image": "art/antes-de-la-travesia.jpg"
+  },
+  "antes-de-la-travesia:print": {
+   "name": "Antes de la Travesía (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 32500,
+   "max": 10,
+   "image": "art/antes-de-la-travesia.jpg"
+  },
+  "el-domador:original": {
+   "name": "El Domador (original painting)",
+   "description": "Oil on canvas, 16 × 20 in",
+   "amount": 230000,
+   "max": 1,
+   "image": "art/el-domador.jpg"
+  },
+  "el-domador:print": {
+   "name": "El Domador (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 22500,
+   "max": 10,
+   "image": "art/el-domador.jpg"
+  },
+  "flores-y-lanzas:original": {
+   "name": "Flores y Lanzas (original painting)",
+   "description": "Oil on canvas, 16 × 20 in",
+   "amount": 230000,
+   "max": 1,
+   "image": "art/flores-y-lanzas.jpg"
+  },
+  "flores-y-lanzas:print": {
+   "name": "Flores y Lanzas (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 22500,
+   "max": 10,
+   "image": "art/flores-y-lanzas.jpg"
+  },
+  "mate-en-la-estancia:original": {
+   "name": "Mate en la Estancia (original painting)",
+   "description": "Oil on wooden board, 12 × 6 in",
+   "amount": 75000,
+   "max": 1,
+   "image": "art/mate-en-la-estancia.jpg"
+  },
+  "mate-en-la-estancia:print": {
+   "name": "Mate en la Estancia (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 9500,
+   "max": 10,
+   "image": "art/mate-en-la-estancia.jpg"
+  },
+  "la-doma:print": {
+   "name": "La Doma (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 9500,
+   "max": 10,
+   "image": "art/la-doma.jpg"
+  },
+  "el-viejo-facon:original": {
+   "name": "El Viejo Facón (original painting)",
+   "description": "Oil on canvas, 20 × 10 in",
+   "amount": 170000,
+   "max": 1,
+   "image": "art/el-viejo-facon.jpg"
+  },
+  "el-viejo-facon:print": {
+   "name": "El Viejo Facón (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 15000,
+   "max": 10,
+   "image": "art/el-viejo-facon.jpg"
+  },
+  "el-cinto-del-gaucho:original": {
+   "name": "El Cinto del Gaucho (original painting)",
+   "description": "Oil on canvas, 20 × 10 in",
+   "amount": 170000,
+   "max": 1,
+   "image": "art/el-cinto-del-gaucho.jpg"
+  },
+  "el-cinto-del-gaucho:print": {
+   "name": "El Cinto del Gaucho (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 15000,
+   "max": 10,
+   "image": "art/el-cinto-del-gaucho.jpg"
+  },
+  "el-presidio:print": {
+   "name": "El Presidio (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 5100,
+   "max": 10,
+   "image": "art/el-presidio.jpg"
+  },
+  "courthouse:print": {
+   "name": "The Santa Barbara Courthouse (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 6300,
+   "max": 10,
+   "image": "art/courthouse.jpg"
+  },
+  "arlington:print": {
+   "name": "The Arlington Theatre (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 6300,
+   "max": 10,
+   "image": "art/arlington.jpg"
+  },
+  "lobero-theatre:print": {
+   "name": "The Lobero Theatre (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 4000,
+   "max": 10,
+   "image": "art/lobero-theatre.jpg"
+  },
+  "ablitt-tower:print": {
+   "name": "Ablitt Tower (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 4800,
+   "max": 10,
+   "image": "art/ablitt-tower.jpg"
+  },
+  "pistachio-house:print": {
+   "name": "The Pistachio House (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 4900,
+   "max": 10,
+   "image": "art/pistachio-house.jpg"
+  },
+  "old-news-press:print": {
+   "name": "The Old Santa Barbara News-Press (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 4000,
+   "max": 10,
+   "image": "art/old-news-press.jpg"
+  },
+  "windmill-solvang:print": {
+   "name": "Windmill of Solvang (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 4000,
+   "max": 10,
+   "image": "art/windmill-solvang.jpg"
+  },
+  "windmill-arsdale:original": {
+   "name": "Windmill at Årsdale (original painting)",
+   "description": "Acrylic on canvas, 12 × 9 in",
+   "amount": 73900,
+   "max": 1,
+   "image": "art/windmill-arsdale.jpg"
+  },
+  "windmill-arsdale:print": {
+   "name": "Windmill at Årsdale (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 4000,
+   "max": 10,
+   "image": "art/windmill-arsdale.jpg"
+  },
+  "windmill-skagen:print": {
+   "name": "Windmill at Skagen (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 4000,
+   "max": 10,
+   "image": "art/windmill-skagen.jpg"
+  },
+  "windmill-horsholm:print": {
+   "name": "Windmill at Hørsholm (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 4000,
+   "max": 10,
+   "image": "art/windmill-horsholm.jpg"
+  },
+  "windmill-mando:print": {
+   "name": "Windmill at Mandø Island (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 4000,
+   "max": 10,
+   "image": "art/windmill-mando.jpg"
+  },
+  "windmill-bogo:print": {
+   "name": "Windmill at Bogø (fine art print)",
+   "description": "Archival fine art print",
+   "amount": 4000,
+   "max": 10,
+   "image": "art/windmill-bogo.jpg"
+  }
+ }
+}
