@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="De Mejta: oil paintings by Ian Mayta, Santa Barbara painter and filmmaker. Gauchos of South America, Santa Barbara New Spain architecture, and the windmills of Denmark and Solvang.">
+<style>html{color-scheme:light dark}body{margin:0}</style>
+<title>De Mejta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a painter's gallery website, quiet and classic
+   IDEA a white-walled gallery: one painting hung per wall, a small typed label under each, a signature on the door
+   PICTURE the paintings, unframed and large on white; the featured canvas fills the opening screen
+   COLOUR white walls, charcoal ink, poncho red #a3141b only for the sold dot, links and the stepped-diamond mark, charcoal footer
+   TYPE Pinyon Script signature + Cormorant Garamond (titles) + Jost (navigation, labels)
+   LAYOUT top bar with signature left and menu right; centred titles; two-column grid of paintings; one painting per page in detail view; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#2a2725,#ece7e1);--soft:light-dark(#6f6862,#aba39a);--line:light-dark(#e6e2dd,#2f2c29);--red:light-dark(#a3141b,#e5484f);--panel:light-dark(#f6f5f3,#1b1a18);--foot:#2b2927;--footink:#e8e3dc}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.65 Jost,system-ui,sans-serif;overflow-x:clip;margin:0}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em;line-height:1.1;margin:0}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:9}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:20px;min-height:78px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.sig{font-family:"Pinyon Script",cursive;font-size:34px;line-height:1;padding-top:6px}
+.brand .rule{width:1px;height:30px;background:var(--ink)}
+.brand .name{font-weight:400;font-size:17px;letter-spacing:.01em}
+nav.menu{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:15px}
+nav.menu>a,nav.menu .dd>button{all:unset;cursor:pointer;padding:10px 12px;border-bottom:1px solid transparent}
+nav.menu>a:hover,nav.menu .dd>button:hover,nav.menu a[aria-current]{color:var(--red)}
+.dd{position:relative}
+.dd>button::after{content:"";display:inline-block;margin-left:6px;border:4px solid transparent;border-top-color:currentColor;transform:translateY(3px)}
+.dd .sub{position:absolute;right:0;top:100%;background:var(--bg);border:1px solid var(--line);min-width:220px;padding:8px 0;display:none;box-shadow:0 10px 24px -16px rgba(0,0,0,.4)}
+.dd:hover .sub,.dd:focus-within .sub,.dd.open .sub{display:block}
+.sub a{display:block;padding:9px 18px;text-decoration:none}
+.sub a:hover{background:var(--panel);color:var(--red)}
+.burger{all:unset;display:none;margin-left:auto;cursor:pointer;padding:10px;font-size:15px;border:1px solid var(--line)}
+@media(max-width:760px){.burger{display:block;margin-left:auto}nav.menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:8px max(5vw,16px) 16px}nav.menu.show{display:flex}.dd .sub{position:static;display:block;border:0;box-shadow:none;padding:0 0 0 14px}.dd>button::after{display:none}.brand .name{display:none}.brand .rule{display:none}}
+main{min-height:70vh}
+.view{padding-block:clamp(36px,5vw,64px)}
+.title{text-align:center;margin-bottom:clamp(28px,4vw,48px)}
+.title h1,.title h2{font-size:clamp(34px,4.4vw,50px)}
+.mark{display:block;width:18px;height:18px;margin:16px auto 0}
+.title p{max-width:640px;margin:16px auto 0;color:var(--soft)}
+.feature{text-align:center}
+.feature button{all:unset;cursor:pointer;display:block;margin:0 auto}
+.feature img{max-height:min(68vh,720px);width:auto;margin:0 auto}
+.cap{text-align:center;margin-top:18px}
+.cap .t{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:23px}
+.cap .m{font-size:14px;color:var(--soft);margin-top:2px}
+.cap .p{font-size:15px;margin-top:6px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-left:8px;vertical-align:2px}
+.link{color:var(--red);text-decoration:none;font-size:15px}
+.link:hover{text-decoration:underline}
+.divider{border:0;border-top:1px solid var(--line);margin:clamp(40px,6vw,72px) auto;max-width:1180px}
+.cols2{display:grid;gap:clamp(28px,4vw,56px) clamp(24px,4vw,56px);grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:640px){.cols2{grid-template-columns:minmax(0,1fr)}}
+.piece{all:unset;cursor:pointer;display:block;text-align:center}
+.piece .frame{aspect-ratio:5/4;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.piece img{max-height:100%;width:auto;max-width:100%;transition:opacity .2s}
+.piece:hover img{opacity:.88}
+.piece:focus-visible{outline:2px solid var(--red);outline-offset:6px}
+.coll{all:unset;cursor:pointer;display:block;text-align:center}
+.coll .frame{aspect-ratio:4/3;overflow:hidden;background:var(--panel)}
+.coll img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.coll:hover img{transform:scale(1.03)}
+.coll h3{font-size:28px;margin-top:16px}
+.coll p{margin:4px 0 0;color:var(--soft);font-size:14px}
+.cols3{display:grid;align-items:start;gap:clamp(28px,3vw,40px);grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.shows{display:grid;gap:28px;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center}
+@media(max-width:900px){.shows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.shows{grid-template-columns:minmax(0,1fr)}}
+.shows .ic{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;margin:0 auto 14px}
+.shows h3{font-size:24px}
+.shows p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.detail-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:15px;margin-bottom:20px}
+.detail-nav button{all:unset;cursor:pointer;padding:8px 0}
+.detail-nav button:hover{color:var(--red)}
+.detail-nav .pn{display:flex;gap:24px}
+.detail-img{display:flex;justify-content:center}
+.detail-img img{max-height:min(74vh,820px);width:auto}
+.detail-body{max-width:640px;margin:28px auto 0;text-align:center}
+.detail-body .desc{margin-top:18px;text-align:left}
+.buy{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:1px solid var(--ink);text-decoration:none;font-size:15px;font-weight:400}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.coll-line{font-size:14px;color:var(--soft);margin-bottom:14px}
+.about{display:grid;gap:clamp(28px,5vw,64px);grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:start}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.about img{max-width:340px}}
+.about p{margin:0 0 16px}
+.facts{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid var(--line)}
+.facts li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts span{color:var(--soft)}
+.contact{display:grid;gap:clamp(28px,5vw,64px);grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.contact{grid-template-columns:minmax(0,1fr)}}
+.contact h3{font-size:26px;margin-bottom:8px}
+.contact p{margin:0 0 14px}
+.email{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(24px,3vw,32px);font-weight:500;word-break:break-all}
+footer{background:var(--foot);color:var(--footink);padding-block:52px 28px;margin-top:clamp(40px,6vw,80px)}
+footer .grid{display:grid;gap:32px;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center}
+@media(max-width:800px){footer .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){footer .grid{grid-template-columns:minmax(0,1fr)}}
+footer h4{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:24px;margin:0 0 12px}
+footer p,footer a{font-size:14px;margin:0 0 6px;color:#c9c2b9;text-decoration:none}
+footer a:hover{color:#fff}
+footer .fine{text-align:left;font-size:13px;color:#9c958d;margin-top:40px;border-top:1px solid #45413d;padding-top:18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="dm" viewBox="0 0 22 22"><path fill="currentColor" d="M8 0h6v4h4v4h4v6h-4v4h-4v4H8v-4H4v-4H0V8h4V4h4z"/><path fill="var(--bg)" d="M9 7h4v2h2v4h-2v2H9v-2H7V9h2z"/></symbol></svg>
+
+<header class="gut"><div class="bar">
+  <a class="brand" href="#home" aria-label="De Mejta home"><span class="sig">De Mejta</span><span class="rule"></span><span class="name">Fine Art by Ian Mayta</span></a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav class="menu" id="menu">
+    <a href="#home">Home</a>
+    <div class="dd" id="dd"><button type="button" aria-haspopup="true">Available Artwork</button>
+      <div class="sub"><a href="#gauchos">Gauchos: Cowboys of South America</a><a href="#santa-barbara">Santa Barbara New Spain</a><a href="#windmills">Windmills of Denmark and Solvang</a></div></div>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main class="gut" id="app"></main>
+
+<footer class="gut"><div class="wrap">
+  <div class="grid">
+    <div><h4>Collections</h4><p><a href="#gauchos">Gauchos: Cowboys of South America</a></p><p><a href="#santa-barbara">Santa Barbara New Spain</a></p><p><a href="#windmills">Windmills of Denmark and Solvang</a></p></div>
+    <div><h4>Prints</h4><p>Every painting in the collections is offered as a fine art print.</p></div>
+    <div><h4>Commissions</h4><p>Homes, ranches, horses and places, painted to order.</p><p><a href="#contact">Start a commission</a></p></div>
+    <div><h4>Contact</h4><p><a href="mailto:ianmayta@gmail.com">ianmayta@gmail.com</a></p><p><a href="https://www.saatchiart.com/ianmayta">Saatchi Art</a></p><p>Santa Barbara, California</p></div>
+  </div>
+  <p class="fine">© 2026 Ian Mayta · De Mejta</p>
+</div></footer>
+
+<script>
+{
+const G="gauchos",S="santa-barbara",M="windmills";
+const works=[
+ ["el-silencio-de-la-pampa",G,"El Silencio de la Pampa","40 × 30 in","Oil on canvas",8500,595,0,"A solitary gaucho stands against the vast whiteness of the Pampas, where horizon and sky dissolve into one endless breath of light. In this stillness, the land itself becomes a mirror of the soul. His figure, small yet resolute, carries the weight of a life bound to open spaces and invisible winds. The minimal palette and sweeping emptiness evoke a profound sense of solitude, where silence speaks louder than words.","A lone gaucho on horseback on a grassy ridge against a pale, empty sky"],
+ ["la-dama-del-campo",G,"La Dama del Campo","24 × 18 in","Oil on canvas",3000,325,0,"A young woman, draped in a flowing red dress, sits astride her horse before a sunlit hacienda. Her poise and gaze carry both softness and authority, an image of grace deeply rooted in the traditions of the Pampas. This piece celebrates feminine strength within a rugged world, where elegance rides alongside resilience.","A woman in a red dress on a white horse before a whitewashed hacienda with a tiled roof"],
+ ["la-ronda-de-mate",G,"La Ronda de Mate","24 × 18 in","Oil on canvas",3000,325,0,"Mid-afternoon drapes softly across the Pampas as a group of gauchos gather around a small fire, passing the mate and sharing stories. The sunlight stretches long across the grasslands, touching their faces with gold and dust. The painting captures a moment of brotherhood and reflection, a quiet pause amid the vast, open solitude of their world.","Three gauchos crouch around a fire on the grass with horses and a red ranch house behind"],
+ ["juego-de-pato",G,"Juego de Pato","24 × 18 in","Oil on canvas",3000,325,0,"A flurry of motion erupts across the Pampas as four gauchos on horseback play pato, Argentina's national sport. Dust rises beneath galloping hooves, sunlight flashes on the leather reins, and the energy of competition pulses through the scene. It is a tribute to camaraderie, courage and heritage, where strength and grace collide beneath the open sky.","Riders on painted horses play pato beside a tall net hoop"],
+ ["antes-de-la-travesia",G,"Antes de la Travesía","24 × 18 in","Oil on canvas",3000,325,0,"In the shadow of snowcapped peaks, a gaucho tends to his recado, tightening leather straps before setting out into Patagonia's wilderness. The cool air and muted palette evoke quiet determination, a moment of preparation before hardship. The painting honors the discipline and endurance that define the gaucho's way of life.","A gaucho in a red beret saddles a horse before snowy mountains"],
+ ["el-domador",G,"El Domador","16 × 20 in","Oil on canvas",2300,225,0,"Standing tall in the vast expanse of the Pampas, El Domador embodies the quiet confidence and enduring spirit of the gaucho. Rope in hand, he pauses between moments of labor and mastery, his stance both grounded and alert. His worn leather boots seem to blend into the earth beneath him, a subtle, poetic gesture that he is one with the land he tames and protects.","A gaucho in a hat stands in tall golden grass holding a coiled rope"],
+ ["flores-y-lanzas",G,"Flores y Lanzas","16 × 20 in","Oil on canvas",2300,225,0,"In Flores y Lanzas, tenderness meets tradition. A gaucho and a young woman walk side by side through the open fields; he carries his spear, she a basket of wild native flowers. Their closeness suggests both affection and respect, the merging of strength and grace. The warm light and gentle movement evoke the poetry of rural life, where love blooms amid the rugged beauty of the Pampas.","A gaucho and a young woman walk side by side through golden fields below green hills"],
+ ["mate-en-la-estancia",G,"Mate en la Estancia","12 × 6 in","Oil on wooden board",750,95,0,"A quiet, reflective moment of a gaucho resting on his estancia, cup of mate in hand. His gaze stretches beyond the rolling fields toward the distant mountains, evoking a sense of solitude, connection to the land, and contemplation of life on the Pampas. The warm tones of his attire and the earthy landscape contrast with the cool, distant peaks.","A gaucho in a black hat and red shirt drinks mate on a porch"],
+ ["la-doma",G,"La Doma","12 × 6 in","Oil on wooden board",750,95,1,"Inside the corral, a gaucho struggles to subdue a rearing horse, raw strength against raw freedom. Dust swirls, hooves strike, and sunlight fractures through the chaos. This painting honors the eternal contest between man and nature, a dance of will, respect and courage that defines the gaucho's enduring legacy.","A gaucho ropes a running black horse in a corral below mountains"],
+ ["el-viejo-facon",G,"El Viejo Facón","20 × 10 in","Oil on canvas",1700,150,0,"A decorated gaucho knife rests on a deep red ground. Weathered and gleaming, the facón becomes a symbol of courage, craftsmanship and the unspoken code of the Pampas.","A silver gaucho knife and engraved sheath on a red background"],
+ ["el-cinto-del-gaucho",G,"El Cinto del Gaucho","20 × 10 in","Oil on canvas",1700,150,0,"The decorated facón belt on vivid red: ornate tooling, worn leather and metal accents that tell of tradition, honor and life on the Pampas.","A leather gaucho belt studded with silver coins on a red background"],
+ ["el-presidio",S,"El Presidio","","Oil painting · fine art prints",0,51,1,"The chapel of El Presidio de Santa Bárbara, the Spanish fort founded in 1782, with its bell wall and adobe wings set against the palms of downtown Santa Barbara.","The whitewashed presidio chapel with its bell wall, tiled adobe wings and palm trees"],
+ ["courthouse",S,"The Santa Barbara Courthouse","","Oil painting · fine art prints",0,63,1,"The clock tower and great arch of the Santa Barbara County Courthouse, the city's Spanish Colonial Revival landmark, built in the rebuilding that followed the 1925 earthquake.","The white Santa Barbara Courthouse with its clock tower and arched entrance"],
+ ["arlington",S,"The Arlington Theatre","","Oil painting · fine art prints",0,63,1,"The Arlington Theatre's Spanish Colonial Revival tower and arcade on State Street, its marquee lit for the film festival.","The Arlington Theatre with its white tower, palm and marquee over arched entrances"],
+ ["lobero-theatre",S,"The Lobero Theatre","","Oil painting · fine art prints",0,40,1,"The Lobero Theatre seen straight on from the street: white walls, a red tile roof, arched entrances and the broad brick stair rising to the doors.","The white Lobero Theatre with a tiled roof, arched entrance and wide brick steps"],
+ ["ablitt-tower",S,"Ablitt Tower","","Oil painting · fine art prints",0,48,1,"Jeff Shelton's Ablitt House, the narrow tiled tower that rises above a palm on a small Santa Barbara lot.","A narrow white tower with a tiled dome beside a tall palm"],
+ ["pistachio-house",S,"The Pistachio House","","Oil painting · fine art prints",0,49,1,"A whitewashed house of stacked towers, balconies and a deep arched entry, with potted plants at its door.","A tall whitewashed house with towers, balconies and a deep arched entry"],
+ ["old-news-press",S,"The Old Santa Barbara News-Press","","Oil painting · fine art prints",0,40,1,"The plain white facade of the old Santa Barbara News-Press building, its lamp post and palms standing in the quiet street.","The white facade of the old News-Press building with a lamp post and palms"],
+ ["casa-de-la-guerra",S,"Casa de la Guerra","","Oil painting · fine art prints",0,0,1,"The long tiled veranda of the de la Guerra family's adobe, home of the presidio's commander.","A long adobe with a red tile roof, white pillars and a wooden bench"],
+ ["la-puerta-azul",S,"La Puerta Azul","24 × 36 in","Oil on canvas, 2014",0,0,3,"A Moorish keyhole arch frames a sunlit passage and stair beyond.","A Moorish keyhole arch in a stone wall opening onto a sunlit stair"],
+ ["windmill-solvang",M,"Windmill of Solvang","","Oil painting · fine art prints",0,40,0,"Solvang's windmill rises over the half-timbered rooftops of the Danish village in the Santa Ynez Valley, with the mountains behind.","A Danish-style windmill beyond half-timbered buildings with green roofs in Solvang"],
+ ["windmill-arsdale",M,"Windmill at Årsdale","12 × 9 in","Acrylic on canvas",739,40,0,"The tall white mill at Årsdale on the island of Bornholm, its sails set against a deep blue sky beside the farmhouses.","A white eight-sided windmill under a deep blue sky beside white and red houses"],
+ ["windmill-skagen",M,"Windmill at Skagen","","Painting · fine art prints",0,40,0,"A weathered grey mill stands above the dry summer grasses at Skagen, at the northern tip of Denmark.","A grey wooden windmill with dark sails above golden grass and a blue sky"],
+ ["windmill-horsholm",M,"Windmill at Hørsholm","","Painting · fine art prints",0,40,0,"A dark-capped mill with white sails stands between the ochre buildings of a courtyard at Hørsholm.","A windmill with white sails between ochre courtyard buildings"],
+ ["windmill-mando",M,"Windmill at Mandø Island","","Painting · fine art prints",0,40,0,"The black mill of Mandø, the small tidal island in the Wadden Sea, with its red door and white sails in the wind.","A black windmill with white sails and a red door on green grass under a blue sky"],
+ ["windmill-bogo",M,"Windmill at Bogø","","Painting · fine art prints",0,40,0,"The mill on the island of Bogø in winter, its gallery trimmed in red and white above the snow.","A dark wooden windmill with a red and white gallery in a snowy landscape"]
+].map(w=>({id:w[0],col:w[1],title:w[2],size:w[3],medium:w[4],price:w[5],print:w[6],sold:w[7],desc:w[8],alt:w[9]}));
+const cols={[G]:{name:"Gauchos: Cowboys of South America",intro:"From the wide-open pampas to the snow-capped peaks of Patagonia, the gaucho has long stood as a symbol of freedom, resilience and cultural pride. These canvases explore the legendary horsemen of Argentina not just as rugged figures of folklore, but as deeply human souls rooted in land, labor and tradition."},
+ [S]:{name:"Santa Barbara New Spain",intro:"When I moved to Santa Barbara I was in awe of its unity in architecture. I researched the city’s history and found the men and women who made Santa Barbara what it is today, among them Bernhard Hoffman, George Washington Smith, Pearl Chase and Jeff Shelton, and they inspired me to paint these images. Santa Barbara’s Spanish Colonial Revival came out of rebuilding after the 1925 earthquake. Destruction shows itself as an opportunity to restore, change, unify and adapt. — Ian Mayta"},
+ [M]:{name:"Windmills of Denmark and Solvang",intro:"My great-grandmother and great-grandfather came to America through Ellis Island all the way from Denmark. They arrived on different boats at different times and met in the Midwest, where they married and started a homestead that would be home to twelve children, one of them my grandmother, a triplet. As Solvang honors the rich culture of Denmark, so do I honor my Danish heritage with these paintings of windmills from all parts of Denmark. I hope you enjoy the different shapes, colors, styles and feelings that each windmill evokes. — Ian Mayta"}};
+const MAIL="ianmayta@gmail.com";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>`$${s.toLocaleString('en-US')}`;
+const src=w=>`art/${w.id}.jpg`;
+const mark='<svg class="mark" style="color:var(--red)" aria-hidden="true"><use href="#dm"/></svg>';
+const meta=w=>[w.medium,w.size].filter(Boolean).map(esc).join('<br>');
+const sold=w=>w.sold===1||w.sold===2;
+const prints=w=>w.print?`Prints from ${$(w.print)}`:'Prints available';
+const tag=w=>w.sold===2?'Not available':w.sold===3?'Original available':w.sold?`Sold · ${prints(w)}`:w.price?$(w.price):prints(w);
+const priceLine=w=>w.sold===1?`<span>Original sold</span><span class="dot" aria-label="sold"></span> · ${prints(w)}`:w.sold===2?`<span>Not available</span><span class="dot" aria-label="sold"></span>`:w.sold===3?'Original available · inquire for price':w.price?`Original ${$(w.price)} · Print ${$(w.print)}`:tag(w);
+const mailto=w=>`mailto:${MAIL}?subject=${encodeURIComponent('Inquiry: '+w.title)}`;
+const card=w=>`<button type="button" class="piece" data-go="piece-${w.id}" aria-label="${esc(w.title)}"><div class="frame"><img src="${src(w)}" alt="${esc(w.alt)}" loading="lazy"></div><div class="cap"><div class="t">“${esc(w.title)}”${sold(w)?'<span class="dot" aria-label="sold"></span>':''}</div><div class="m">${meta(w)}</div><div class="p">${tag(w)}</div></div></button>`;
+const views={
+ home(){const f=works.find(w=>w.id==='el-presidio');return `<section class="view wrap">
+  <div class="feature"><button type="button" data-go="piece-${f.id}" aria-label="View ${esc(f.title)}"><img src="${src(f)}" alt="${esc(f.alt)}"></button>
+  <div class="cap"><div class="t">“${esc(f.title)}”</div><div class="m">${[f.medium,f.size].filter(Boolean).map(esc).join(', ')}</div><div class="p">${tag(f)}</div><p style="margin:10px 0 0"><a class="link" href="${mailto(f)}">${sold(f)?'Order a print':'Inquire about purchasing'}</a></p></div></div>
+  <hr class="divider">
+  <div class="title"><h2>Collections</h2>${mark}</div>
+  <div class="cols3">
+   <button type="button" class="coll" data-go="${G}"><div class="frame"><img src="art/antes-de-la-travesia.jpg" alt="Antes de la Travesía: a gaucho saddles his horse before snowy Patagonian peaks" loading="lazy"></div><h3>${cols[G].name}</h3><p>11 oil paintings · originals and fine art prints</p></button>
+   <button type="button" class="coll" data-go="${S}"><div class="frame"><img src="art/casa-de-la-guerra.jpg" alt="Casa de la Guerra, Santa Barbara" loading="lazy"></div><h3>${cols[S].name}</h3><p>Spanish Colonial Revival Santa Barbara · fine art prints</p></button>
+   <button type="button" class="coll" data-go="${M}"><div class="frame"><img src="art/windmill-solvang.jpg" alt="Windmill of Solvang" loading="lazy"></div><h3>Windmills of Denmark and Solvang</h3><p>Danish heritage · originals and fine art prints</p></button>
+  </div>
+  <hr class="divider">
+  <div class="title"><h2>Shown in Santa Barbara and beyond</h2>${mark}</div>
+  <div class="shows">
+   ${[["Buena Onda","Gaucho series pop-up with live tango · Santa Barbara, July 2026"],["Faulkner Gallery","Solo show · Santa Barbara, 2018"],["Funk Zone pop-up","Presented by Sullivan Goss · Santa Barbara, 2018"],["Garden Grove","Solo show · California, 2014"]].map(s=>`<div><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}
+  </div></section>`;},
+ collection(c){const list=works.filter(w=>w.col===c);return `<section class="view wrap"><div class="title"><h1>${cols[c].name}</h1>${mark}<p>${cols[c].intro}</p></div><div class="cols2">${list.map(card).join('')}</div></section>`;},
+ piece(id){const w=works.find(x=>x.id===id);if(!w)return views.home();const list=works.filter(x=>x.col===w.col),i=list.indexOf(w),prev=list[(i-1+list.length)%list.length],next=list[(i+1)%list.length];
+  return `<section class="view wrap"><div class="title" style="margin-bottom:22px"><h2>${cols[w.col].name}</h2>${mark}</div>
+  <div class="detail-nav"><button type="button" data-go="${w.col}">← Back to collection</button><div class="pn"><button type="button" data-go="piece-${prev.id}">‹ Previous</button><button type="button" data-go="piece-${next.id}">Next ›</button></div></div>
+  <div class="detail-img"><img src="${src(w)}" alt="${esc(w.alt)}"></div>
+  <div class="detail-body"><div class="cap"><div class="t" style="font-size:32px">“${esc(w.title)}”</div><div class="m">${[w.medium,w.size].filter(Boolean).map(esc).join(', ')}</div><div class="p">${priceLine(w)}</div></div>
+  <p class="desc">${esc(w.desc)}</p>
+  <div class="buy">${sold(w)?`<a class="btn red" href="${mailto(w)}">Order a print</a>`:`<a class="btn red" href="${mailto(w)}">Inquire about this painting</a>`}<a class="btn" href="#contact">Commission a painting</a></div>
+  <p style="font-size:14px;color:var(--soft);margin-top:14px">Inquiries go to ${MAIL}</p></div></section>`;},
+ about(){return `<section class="view wrap"><div class="title"><h1>About the Artist</h1>${mark}</div><div class="about"><img src="art/artist.jpg" alt="Portrait of Ian Mayta" loading="lazy"><div>
+  <p>Ian Mayta is a Santa Barbara painter, filmmaker and film teacher who paints like a cinematographer. His canvases are built like frames: a clear horizon, a deliberate lens, and a single figure placed where the eye lands.</p>
+  <p>Raised in a family of artists and engineers, he began drawing and painting at a young age, developing a deep fascination with how images can carry emotional and narrative weight. His subject is Spanish colonial architecture and the cultures it shaped, in California and across the Americas: the gauchos of the Argentine pampas, and the adobes, presidios and bell towers of Santa Barbara.</p>
+  <p>Beyond the canvas, Ian is an educator dedicated to mentoring young artists and helping them find their voice. He takes commissions and exhibits in Santa Barbara.</p>
+  <ul class="facts"><li><span>Based in</span>Santa Barbara, California</li><li><span>Education</span>B.A. Cinema and Media Arts, Biola University, minor in Studio Art</li><li><span>2026</span>Gauchos pop-up show with tango, Buena Onda Argentinian restaurant, Santa Barbara (July)</li><li><span>2018</span>Solo show, Faulkner Gallery, Santa Barbara</li><li><span>2018</span>Pop-up, Funk Zone, presented by Sullivan Goss</li><li><span>2014</span>Solo show, Garden Grove, California</li><li><span>Medium</span>Oil on canvas and wooden board</li></ul>
+ </div></div></section>`;},
+ contact(){return `<section class="view wrap"><div class="title"><h1>Contact</h1>${mark}<p>For originals, fine art prints and commissions, write to Ian directly.</p></div><div class="contact">
+  <div><h3>Email</h3><p class="email"><a href="mailto:${MAIL}" style="text-decoration:none">${MAIL}</a></p><p>Mention the painting's title and whether you are interested in the original or a print. Ian replies personally.</p><p><a class="link" href="https://www.saatchiart.com/ianmayta">Ian Mayta on Saatchi Art</a></p></div>
+  <div><h3>Commissions</h3><p>Ian paints homes, ranches, horses and places to order, in the same quiet, cinematic style as his collections.</p><p>Send a few photos of the subject, the size you have in mind and your timeline, and he will reply with a quote.</p><a class="btn red" href="mailto:${MAIL}?subject=${encodeURIComponent('Commission inquiry')}">Start a commission</a></div>
+ </div></section>`;}
+};
+const app=document.getElementById('app'),menu=document.getElementById('menu'),burger=document.getElementById('burger');
+function route(){const h=(location.hash||'#home').slice(1);let html,key=h;
+ if(h===G||h===S||h===M)html=views.collection(h);else if(h.startsWith('piece-'))html=views.piece(h.slice(6));else if(views[h]&&h!=='collection'&&h!=='piece')html=views[h]();else{html=views.home();key='home';}
+ app.innerHTML=html;window.scrollTo(0,0);menu.classList.remove('show');burger.setAttribute('aria-expanded','false');
+ menu.querySelectorAll('a').forEach(a=>{const t=a.getAttribute('href').slice(1);if(t===key||(key.startsWith('piece-')&&false))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ const w=h.startsWith('piece-')&&works.find(x=>x.id===h.slice(6));document.title=w?`${w.title} · De Mejta`:'De Mejta';}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){location.hash=b.dataset.go;}});
+burger.onclick=()=>{const o=menu.classList.toggle('show');burger.setAttribute('aria-expanded',o);};
+document.addEventListener('keydown',e=>{const h=location.hash.slice(1);if(!h.startsWith('piece-'))return;const w=works.find(x=>x.id===h.slice(6));if(!w)return;const list=works.filter(x=>x.col===w.col),i=list.indexOf(w);if(e.key==='ArrowRight')location.hash='piece-'+list[(i+1)%list.length].id;if(e.key==='ArrowLeft')location.hash='piece-'+list[(i-1+list.length)%list.length].id;});
+addEventListener('hashchange',route);route();
+}
+</script>
+
+</body>
+</html>
