@@ -112,6 +112,41 @@ footer h4{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-si
 footer p,footer a{font-size:14px;margin:0 0 6px;color:#c9c2b9;text-decoration:none}
 footer a:hover{color:#fff}
 footer .fine{text-align:left;font-size:13px;color:#9c958d;margin-top:40px;border-top:1px solid #45413d;padding-top:18px}
+.cartbtn{all:unset;cursor:pointer;margin-left:10px;padding:9px 14px;border:1px solid var(--ink);font-size:14px;display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+.cartbtn:hover{background:var(--ink);color:var(--bg)}
+.cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--red);color:#fff;font-size:12px}
+@media(max-width:760px){.cartbtn{margin-left:8px;padding:8px 10px}}
+dialog.drawer{margin:0 0 0 auto;height:100%;max-height:100%;width:min(440px,100vw);border:0;padding:0;background:var(--bg);color:var(--ink);box-shadow:-20px 0 40px -20px rgba(0,0,0,.4)}
+dialog.drawer::backdrop{background:rgba(20,18,16,.45)}
+.dr{display:flex;flex-direction:column;height:100%;padding:max(20px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) 22px}
+.dr-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}
+.dr-head h2{font-size:30px}
+.x{all:unset;cursor:pointer;font-size:14px;padding:8px 0;color:var(--soft)}
+.x:hover{color:var(--red)}
+#cartBody{flex:1;display:flex;flex-direction:column;min-height:0}
+.lines{list-style:none;margin:0;padding:0;overflow:auto;flex:1}
+.line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.line img{width:64px;height:64px;object-fit:cover}
+.line .lt{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:19px;line-height:1.15}
+.line .lk{font-size:13px;color:var(--soft)}
+.qty{display:inline-flex;align-items:center;gap:6px;margin-top:6px}
+.qty button{all:unset;cursor:pointer;width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--line);font-size:15px}
+.qty button:hover{border-color:var(--ink)}
+.line .rt{text-align:right;font-size:15px;white-space:nowrap}
+.rm{all:unset;cursor:pointer;display:block;margin-top:6px;font-size:12px;color:var(--soft);text-decoration:underline}
+.sum{border-top:1px solid var(--line);padding-top:16px}
+.sum .row{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+.sum .tot{font-size:18px;font-weight:400}
+.sum .note{font-size:13px;color:var(--soft);margin:6px 0 14px}
+.sum .btn{width:100%;justify-content:center}
+.msg{font-size:14px;margin:10px 0 0;padding:10px 12px;background:var(--panel)}
+.empty{color:var(--soft);padding:28px 0}
+.buyopts{display:grid;gap:10px;max-width:460px;margin:22px auto 0}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);padding:12px 14px;text-align:left}
+.opt b{font-weight:500}
+.opt small{display:block;color:var(--soft);font-size:13px}
+.opt .btn{min-height:40px;padding:0 16px;white-space:nowrap}
+.added{color:var(--green,#3c7a3c);font-size:14px;min-height:20px;margin-top:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -129,7 +164,13 @@ footer .fine{text-align:left;font-size:13px;color:#9c958d;margin-top:40px;border
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </nav>
+  <button type="button" class="cartbtn" id="cartBtn" aria-label="Open cart">Cart <span class="cnt" id="cartN">0</span></button>
 </div></header>
+
+<dialog id="cart" class="drawer" aria-label="Your cart"><div class="dr">
+  <div class="dr-head"><h2>Your cart</h2><button type="button" class="x" id="cartClose" aria-label="Close cart">Close</button></div>
+  <div id="cartBody"></div>
+</div></dialog>
 
 <main class="gut" id="app"></main>
 
@@ -189,6 +230,35 @@ const tag=w=>w.sold===2?'Not available':w.sold===3?'Original available':w.sold?`
 const priceLine=w=>w.sold===1?`<span>Original sold</span><span class="dot" aria-label="sold"></span> · ${prints(w)}`:w.sold===2?`<span>Not available</span><span class="dot" aria-label="sold"></span>`:w.sold===3?'Original available · inquire for price':w.price?`Original ${$(w.price)} · Print ${$(w.print)}`:tag(w);
 const mailto=w=>`mailto:${MAIL}?subject=${encodeURIComponent('Inquiry: '+w.title)}`;
 const card=w=>`<button type="button" class="piece" data-go="piece-${w.id}" aria-label="${esc(w.title)}"><div class="frame"><img src="${src(w)}" alt="${esc(w.alt)}" loading="lazy"></div><div class="cap"><div class="t">“${esc(w.title)}”${sold(w)?'<span class="dot" aria-label="sold"></span>':''}</div><div class="m">${meta(w)}</div><div class="p">${tag(w)}</div></div></button>`;
+/* ---------- Cart ----------
+   CHECKOUT_URL: paste the address of your Cloudflare Worker here once it is set up (see SETUP-CHECKOUT.md). */
+const CHECKOUT_URL="";
+const skus=w=>{const o=[];if(w.price&&!w.sold)o.push({sku:w.id+':original',kind:'Original painting',sub:[w.medium,w.size].filter(Boolean).join(', '),price:w.price,max:1});if(w.print)o.push({sku:w.id+':print',kind:'Fine art print',sub:'Archival print',price:w.print,max:10});return o;};
+const SKU={};works.forEach(w=>skus(w).forEach(k=>SKU[k.sku]={...k,w}));
+let cart=[];try{cart=JSON.parse(localStorage.getItem('demejta-cart')||'[]').filter(l=>SKU[l.sku]);}catch(e){cart=[];}
+function save(){try{localStorage.setItem('demejta-cart',JSON.stringify(cart));}catch(e){}const n=cart.reduce((a,l)=>a+l.qty,0);document.getElementById('cartN').textContent=n;}
+function add(sku){const k=SKU[sku];if(!k)return;const l=cart.find(x=>x.sku===sku);if(l)l.qty=Math.min(k.max,l.qty+1);else cart.push({sku,qty:1});save();}
+const buyBlock=w=>{const o=skus(w);if(!o.length)return '';return `<div class="buyopts">${o.map(k=>`<div class="opt"><div><b>${k.kind}</b><small>${esc(k.sub)}</small></div><div style="display:flex;align-items:center;gap:12px"><span>${$(k.price)}</span><button type="button" class="btn red" data-add="${k.sku}">Add to cart</button></div></div>`).join('')}<div class="added" id="added" role="status"></div></div>`;};
+function renderCart(msg){const body=document.getElementById('cartBody');
+ if(!cart.length){body.innerHTML=`<p class="empty">Your cart is empty.</p><a class="btn" href="#gauchos" data-closecart>Browse the paintings</a>`;return;}
+ const sub=cart.reduce((a,l)=>a+SKU[l.sku].price*l.qty,0);
+ body.innerHTML=`<ul class="lines">${cart.map(l=>{const k=SKU[l.sku];return `<li class="line"><img src="${src(k.w)}" alt=""><div><div class="lt">${esc(k.w.title)}</div><div class="lk">${k.kind}</div>${k.max>1?`<div class="qty"><button type="button" data-q="${l.sku}" data-d="-1" aria-label="One fewer">−</button><span>${l.qty}</span><button type="button" data-q="${l.sku}" data-d="1" aria-label="One more">+</button></div>`:''}</div><div class="rt">${$(k.price*l.qty)}<button type="button" class="rm" data-rm="${l.sku}">Remove</button></div></li>`;}).join('')}</ul>
+ <div class="sum"><div class="row tot"><span>Subtotal</span><span>${$(sub)}</span></div><p class="note">Flat-rate shipping and any tax are added at checkout. Secure payment by Stripe.</p><button type="button" class="btn red" id="checkout">Checkout</button>${msg?`<p class="msg">${msg}</p>`:''}</div>`;}
+const cartDlg=document.getElementById('cart');
+function openCart(){renderCart();if(cartDlg.showModal&&!cartDlg.open)cartDlg.showModal();}
+async function checkout(){const btn=document.getElementById('checkout');
+ if(!CHECKOUT_URL){const lines=cart.map(l=>`${l.qty} × ${SKU[l.sku].w.title} (${SKU[l.sku].kind})`).join('\n');renderCart(`Online payment is being set up. For now, <a href="mailto:${MAIL}?subject=${encodeURIComponent('Order')}&body=${encodeURIComponent('I would like to order:\n'+lines)}">email your order to Ian</a>.`);return;}
+ btn.disabled=true;btn.textContent='Opening secure checkout…';
+ try{const r=await fetch(CHECKOUT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:cart})});const d=await r.json();if(!r.ok||!d.url)throw new Error(d.error||'Checkout failed');location.href=d.url;}
+ catch(e){btn.disabled=false;btn.textContent='Checkout';renderCart('Checkout could not start ('+esc(e.message)+'). Please try again or email '+MAIL+'.');}}
+document.getElementById('cartBtn').onclick=openCart;
+document.getElementById('cartClose').onclick=()=>cartDlg.close();
+cartDlg.addEventListener('click',e=>{if(e.target===cartDlg)cartDlg.close();
+ const q=e.target.closest('[data-q]');if(q){const l=cart.find(x=>x.sku===q.dataset.q);l.qty=Math.max(1,Math.min(SKU[l.sku].max,l.qty+ +q.dataset.d));save();renderCart();}
+ const rm=e.target.closest('[data-rm]');if(rm){cart=cart.filter(x=>x.sku!==rm.dataset.rm);save();renderCart();}
+ if(e.target.id==='checkout')checkout();
+ if(e.target.closest('[data-closecart]'))cartDlg.close();});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(!a)return;add(a.dataset.add);const el=document.getElementById('added');if(el)el.innerHTML=`Added to cart. <a href="#cart" class="link">View cart</a>`;});
 const views={
  home(){const f=works.find(w=>w.id==='el-presidio');return `<section class="view wrap">
   <div class="feature"><button type="button" data-go="piece-${f.id}" aria-label="View ${esc(f.title)}"><img src="${src(f)}" alt="${esc(f.alt)}"></button>
@@ -212,8 +282,10 @@ const views={
   <div class="detail-img"><img src="${src(w)}" alt="${esc(w.alt)}"></div>
   <div class="detail-body"><div class="cap"><div class="t" style="font-size:32px">“${esc(w.title)}”</div><div class="m">${[w.medium,w.size].filter(Boolean).map(esc).join(', ')}</div><div class="p">${priceLine(w)}</div></div>
   <p class="desc">${esc(w.desc)}</p>
-  <div class="buy">${sold(w)?`<a class="btn red" href="${mailto(w)}">Order a print</a>`:`<a class="btn red" href="${mailto(w)}">Inquire about this painting</a>`}<a class="btn" href="#contact">Commission a painting</a></div>
-  <p style="font-size:14px;color:var(--soft);margin-top:14px">Inquiries go to ${MAIL}</p></div></section>`;},
+  ${buyBlock(w)}
+  <div class="buy"><a class="btn" href="${mailto(w)}">${skus(w).length?'Ask a question':sold(w)?'Ask about a print':'Inquire about this painting'}</a><a class="btn" href="#contact">Commission a painting</a></div>
+  <p style="font-size:14px;color:var(--soft);margin-top:14px">Questions go to ${MAIL}</p></div></section>`;},
+ thanks(){cart=[];save();return `<section class="view wrap"><div class="title"><h1>Thank you</h1>${mark}<p>Your order is confirmed. Stripe has emailed your receipt, and Ian will be in touch about shipping. Questions: ${MAIL}</p></div><div style="text-align:center"><a class="btn" href="#home">Back to the gallery</a></div></section>`;},
  about(){return `<section class="view wrap"><div class="title"><h1>About the Artist</h1>${mark}</div><div class="about"><img src="art/artist.jpg" alt="Portrait of Ian Mayta" loading="lazy"><div>
   <p>Ian Mayta is a Santa Barbara painter, filmmaker and film teacher who paints like a cinematographer. His canvases are built like frames: a clear horizon, a deliberate lens, and a single figure placed where the eye lands.</p>
   <p>Raised in a family of artists and engineers, he began drawing and painting at a young age, developing a deep fascination with how images can carry emotional and narrative weight. His subject is Spanish colonial architecture and the cultures it shaped, in California and across the Americas: the gauchos of the Argentine pampas, and the adobes, presidios and bell towers of Santa Barbara.</p>
@@ -227,6 +299,7 @@ const views={
 };
 const app=document.getElementById('app'),menu=document.getElementById('menu'),burger=document.getElementById('burger');
 function route(){const h=(location.hash||'#home').slice(1);let html,key=h;
+ if(h==='cart'){openCart();history.replaceState(null,'',location.pathname+location.search+'#home');if(app.innerHTML)return;}
  if(h===G||h===S||h===M)html=views.collection(h);else if(h.startsWith('piece-'))html=views.piece(h.slice(6));else if(views[h]&&h!=='collection'&&h!=='piece')html=views[h]();else{html=views.home();key='home';}
  app.innerHTML=html;window.scrollTo(0,0);menu.classList.remove('show');burger.setAttribute('aria-expanded','false');
  menu.querySelectorAll('a').forEach(a=>{const t=a.getAttribute('href').slice(1);if(t===key||(key.startsWith('piece-')&&false))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
@@ -234,7 +307,7 @@ function route(){const h=(location.hash||'#home').slice(1);let html,key=h;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){location.hash=b.dataset.go;}});
 burger.onclick=()=>{const o=menu.classList.toggle('show');burger.setAttribute('aria-expanded',o);};
 document.addEventListener('keydown',e=>{const h=location.hash.slice(1);if(!h.startsWith('piece-'))return;const w=works.find(x=>x.id===h.slice(6));if(!w)return;const list=works.filter(x=>x.col===w.col),i=list.indexOf(w);if(e.key==='ArrowRight')location.hash='piece-'+list[(i+1)%list.length].id;if(e.key==='ArrowLeft')location.hash='piece-'+list[(i-1+list.length)%list.length].id;});
-addEventListener('hashchange',route);route();
+addEventListener('hashchange',route);save();route();
 }
 </script>
 
